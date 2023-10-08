@@ -143,7 +143,7 @@ export class EthersV5WalletAPI implements IWalletEthersV5ProviderApi {
   public isUnlocked = async () => {
     const accounts: string[] = await this._provider?.send('eth_accounts', []);
     this._isUnlocked = accounts.length > 0;
-    if (DISABLE_WALLET_SIGN) {
+    if (this._isUnlocked && DISABLE_WALLET_SIGN) {
       const address = await this._provider?.getSigner()?.getAddress();
       if (address) {
         this._signerAddress = address;
@@ -158,8 +158,7 @@ export class EthersV5WalletAPI implements IWalletEthersV5ProviderApi {
       []
     );
     this._isUnlocked = accounts.length > 0;
-    this._isUnlocked = true;
-    if (DISABLE_WALLET_SIGN) {
+    if (this._isUnlocked && DISABLE_WALLET_SIGN) {
       const address = await this._provider?.getSigner()?.getAddress();
       if (address) {
         this._signerAddress = address;
